@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorando APIs</title>
+    <link rel="stylesheet" href="css/Gato.css">
+</head>
+
+<body>
+
+    <section class="contenedor">
+        <div class="imagen-box">
+            <img id="imagenGato" alt="Gato aleatorio">
+        </div>
+
+        <div class="contenido">
+            <h2>¿Cómo funcionan las APIs?</h2>
+
+            <p>
+                Una API es el medio que permite que distintos sistemas intercambien información.
+                Las APIs son como un puente en el que una aplicación puede pedir una solución y utilizar datos de otra. En un ejemplo que vi,
+                se explicaba cómo las APIs pueden actuar como el mesero en un restaurante. En este caso,
+                el cliente hace una solicitud y el chef envía un dato que ya tenía a través del mesero.
+                En sí, una API es algo que ya está hecho y predeterminado,
+                pero que podemos utilizar para no realizar cosas desde cero y hacer los procesos más sencillos y eficientes.
+            </p>
+
+            <button id="btnGato">Mostrar otro gato</button>
+        </div>
+    </section>
+
+    <script>
+        const imagen = document.querySelector("#imagenGato");
+        const boton = document.querySelector("#btnGato");
+
+        async function cargarGato() {
+            try {
+                const peticion = await fetch(
+                    "https://api.thecatapi.com/v1/images/search"
+                );
+
+                const resultado = await peticion.json();
+
+                imagen.src = resultado[0].url;
+
+            } catch (error) {
+                console.log("Error al obtener la imagen", error);
+            }
+        }
+
+        boton.addEventListener("click", cargarGato);
+
+        cargarGato();
+    </script>
+
+</body>
+
+</html>
